@@ -56,6 +56,10 @@
       });
       frame.hidden = false;
       frame.src = url;
+      // Fallback: the Apps Script frame is nested, so reveal the tree once the frame has loaded.
+      frame.addEventListener('load', function () {
+        window.setTimeout(function () { splash.hidden = true; }, 2500);
+      });
       window.setTimeout(function () {
         if (splash.hidden) return;
         showOpen('If the Family Tree does not appear, open it full screen.');
